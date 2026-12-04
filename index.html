@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fffefc">
+<title>Save the Date | Grace &amp; Mike</title>
+<style>
+  @font-face {
+    font-family: 'Plex Serif Card';
+    src: url('plex-italic.ttf') format('truetype');
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+  }
+
+  :root {
+    --header: 88px;
+    --gap: 32px;
+    --tap-size: 18px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body { margin: 0; background: #f7f7f7; }
+
+  body { color: #5f5f5f; font-family: 'Plex Serif Card', Georgia, serif; }
+
+  header {
+    height: var(--header);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fffefc;
+    border-bottom: 1px solid #727272;
+  }
+
+  header img { width: 69px; height: 64px; }
+
+  main {
+    min-height: calc(100vh - var(--header));
+    min-height: calc(100svh - var(--header));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--gap);
+    padding: 16px;
+  }
+
+  button {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:focus-visible { outline: 2px solid #727272; outline-offset: 6px; }
+
+  /* Square card: up to 620px, shrinking to fit narrow or short screens */
+  .card {
+    display: block;
+    width: min(620px, 100vw - 32px, max(260px, 100vh - var(--header) - var(--gap) - 80px));
+    width: min(620px, 100vw - 32px, max(260px, 100svh - var(--header) - var(--gap) - 80px));
+    aspect-ratio: 1;
+    perspective: 1800px;
+  }
+
+  .inner {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.9s cubic-bezier(0.4, 0.1, 0.2, 1);
+  }
+
+  .flipped .inner { transform: rotateY(180deg); }
+
+  .face {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    box-shadow: 0 10px 40px rgba(60, 50, 40, 0.10), 0 1px 4px rgba(60, 50, 40, 0.06);
+  }
+
+  .back { transform: rotateY(180deg); }
+
+  .tap {
+    height: 48px;
+    padding: 0 16px;
+    font-family: 'Plex Serif Card', Georgia, serif;
+    font-style: italic;
+    font-size: var(--tap-size);
+    letter-spacing: 0.08em;
+    color: #737373;
+  }
+
+  @media (max-width: 600px) {
+    :root { --header: 68px; --gap: 28px; --tap-size: 15px; }
+    header img { width: 52px; height: 48px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .inner { transition: none; }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <img src="monogram.png" width="69" height="64" alt="Mike and Grace monogram">
+  </header>
+
+  <main>
+    <button type="button" class="card">
+      <span class="inner">
+        <img class="face front" src="front.jpg" width="1800" height="1800"
+             alt="Photo of Grace and Mike kissing. Select to turn the card over.">
+        <img class="face back" src="back.jpg" width="1800" height="1800" aria-hidden="true"
+             alt="Please save the date for the wedding of Grace Elizabeth Lutz and Mike Zayas-Duran, August 28, 2027, Langley, B.C. Select to turn the card back.">
+      </span>
+    </button>
+    <button type="button" class="tap">tap to flip</button>
+  </main>
+
+  <script>
+    const card = document.querySelector('.card');
+    const front = card.querySelector('.front');
+    const back = card.querySelector('.back');
+
+    function flip() {
+      const flipped = card.classList.toggle('flipped');
+      front.setAttribute('aria-hidden', flipped);
+      back.setAttribute('aria-hidden', !flipped);
+    }
+
+    card.addEventListener('click', flip);
+    document.querySelector('.tap').addEventListener('click', flip);
+  </script>
+</body>
+</html>
